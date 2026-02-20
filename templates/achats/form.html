@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}Nouvel achat — Pharmacie{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+
+    <div class="d-flex align-items-center gap-2 mb-3">
+      <a href="{{ url_for('achats.list') }}" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i>
+      </a>
+      <h2 class="page-title mb-0">
+        <i class="bi bi-cart3"></i> Enregistrer un achat
+      </h2>
+    </div>
+
+    <div class="card">
+      <div class="card-header-green">
+        <i class="bi bi-cart-plus-fill"></i> Nouvel achat
+      </div>
+      <div class="card-body pt-4">
+        <form method="POST" novalidate>
+
+          <div class="mb-3">
+            <label for="numAchat" class="form-label">
+              N° Achat <span class="text-danger">*</span>
+            </label>
+            <input type="text" id="numAchat" name="numAchat" class="form-control"
+                   placeholder="ex: ACH001" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="numMedoc" class="form-label">
+              Médicament <span class="text-danger">*</span>
+            </label>
+            <select id="numMedoc" name="numMedoc" class="form-select" required>
+              <option value="">-- Sélectionner un médicament --</option>
+              {% for med in medicaments %}
+              <option value="{{ med.numMedoc }}"
+                {% if med.stock == 0 %}disabled{% endif %}>
+                {{ med.numMedoc }} — {{ med.Design }}
+                {% if med.stock == 0 %}
+                  (RUPTURE DE STOCK)
+                {% else %}
+                  (stock : {{ med.stock }})
+                {% endif %}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="nomClient" class="form-label">
+              Nom du client <span class="text-danger">*</span>
+            </label>
+            <div class="input-group">
+              <span class="input-group-text bg-white">
+                <i class="bi bi-person text-success"></i>
+              </span>
+              <input type="text" id="nomClient" name="nomClient" class="form-control"
+                     placeholder="ex: RAKOTO Bernard" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="nbr" class="form-label">
+              Quantité <span class="text-danger">*</span>
+            </label>
+            <div class="input-group">
+              <input type="number" id="nbr" name="nbr" class="form-control"
+                     min="1" placeholder="ex: 2" required>
+              <span class="input-group-text">unité(s)</span>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="dateAchat" class="form-label">Date d'achat</label>
+            <input type="date" id="dateAchat" name="dateAchat" class="form-control">
+            <small class="text-muted">Laisser vide pour la date d'aujourd'hui.</small>
+          </div>
+
+          <div class="alert alert-warning py-2 small mb-4">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            Si la quantité demandée dépasse le stock disponible, l'achat sera refusé.
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-green flex-fill py-2 fw-bold">
+              <i class="bi bi-check-lg"></i> Valider l'achat
+            </button>
+            <a href="{{ url_for('achats.list') }}"
+               class="btn btn-outline-secondary flex-fill py-2">
+              Annuler
+            </a>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

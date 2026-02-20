@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+{% block title %}Tableau de bord — Pharmacie{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+  <h2 class="page-title mb-0">
+    <i class="bi bi-speedometer2"></i> Tableau de bord
+  </h2>
+  <span class="text-muted small">Bienvenue, <strong>{{ current_user.username }}</strong></span>
+</div>
+
+<!-- ===== STAT CARDS ===== -->
+<div class="row g-3 mb-4">
+  <div class="col-12 col-sm-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon"><i class="bi bi-currency-exchange"></i></div>
+      <div>
+        <div class="stat-label">Recette totale</div>
+        <div class="stat-value">{{ recette_totale | format_number }} Ar</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-sm-6 col-xl-3">
+    <div class="stat-card stat-card-danger">
+      <div class="stat-icon stat-icon-danger"><i class="bi bi-exclamation-triangle-fill"></i></div>
+      <div>
+        <div class="stat-label">Ruptures de stock</div>
+        <div class="stat-value stat-value-danger">{{ ruptures | length }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-sm-6 col-xl-3">
+    <div class="stat-card stat-card-gray">
+      <div class="stat-icon stat-icon-gray"><i class="bi bi-capsule-pill"></i></div>
+      <div>
+        <div class="stat-label">Total médicaments</div>
+        <div class="stat-value stat-value-gray">{{ nb_medicaments }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-sm-6 col-xl-3">
+    <div class="stat-card stat-card-warning">
+      <div class="stat-icon stat-icon-warning"><i class="bi bi-people-fill"></i></div>
+      <div>
+        <div class="stat-label">Clients distincts</div>
+        <div class="stat-value stat-value-warning">{{ nb_clients }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DEUXIEME RANGEE ===== -->
+<div class="row g-4 mb-4">
+
+  <!-- Ruptures de stock -->
+  <div class="col-12 col-lg-5">
+    <div class="card h-100">
+      <div class="card-header-green">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        Médicaments en rupture (stock &lt; 5)
+      </div>
+      <div class="card-body p-0">
+        {% if ruptures %}
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Désignation</th>
+                  <th class="text-center">Stock</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for med in ruptures %}
+                <tr>
+                  <td><code class="text-success">{{ med.numMedoc }}</code></td>
+                  <td>{{ med.Design }}</td>
+                  <td class="text-center">
+                    {% if med.stock == 0 %}
+                      <span class="badge rounded-pill badge-danger">{{ med.stock }}</span>
+                    {% else %}
+                      <span class="badge rounded-pill badge-warning">{{ med.stock }}</span>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="text-center py-4 text-muted">
+            <i class="bi bi-check-circle-fill text-success fs-2 d-block mb-2"></i>
+            Tous les médicaments ont un stock suffisant.
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Top 5 médicaments vendus -->
+  <div class="col-12 col-lg-7">
+    <div class="card h-100">
+      <div class="card-header-green">
+        <i class="bi bi-trophy-fill"></i>
+        Top 5 médicaments les plus vendus
+      </div>
+      <div class="card-body">
+        {% if top5 %}
+          {% set max_vendu = top5[0].vendu %}
+          {% for i, item in enumerate(top5) %}
+          <div class="d-flex align-items-center mb-1 gap-2">
+            <span class="badge bg-dark" style="min-width:28px">#{{ i + 1 }}</span>
+            <span class="flex-grow-1 text-truncate" style="max-width:200px">{{ item.nom }}</span>
+            <span class="badge badge-ok ms-auto">{{ item.vendu }} vendus</span>
+          </div>
+          <div class="progress mb-3" style="height:8px">
+            <div class="progress-bar progress-bar-animated"
+                 data-width="{{ ((item.vendu / max_vendu) * 100) | int }}">
+            </div>
+          </div>
+          {% endfor %}
+        {% else %}
+          <div class="text-center text-muted py-4">
+            <i class="bi bi-bar-chart fs-2 d-block mb-2"></i>
+            Aucune vente enregistrée.
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HISTOGRAMME =====
+     IMPORTANT : Les données Jinja sont injectées dans des attributs data-* HTML.
+     Aucun Jinja n'apparaît dans une balise script ni dans un attribut
+     style= calculé dynamiquement. Cela supprime tous les warnings VS Code
+     (css-propertyvalueexpected, javascript Property assignment expected, etc.)
+-->
+<div class="row g-4">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header-green">
+        <i class="bi bi-bar-chart-line-fill"></i>
+        Recettes des 5 derniers mois
+      </div>
+      <div class="card-body">
+        <canvas id="recettesChart"
+                data-labels="{{ mois_labels }}"
+                data-values="{{ mois_recettes }}"
+                style="max-height:350px">
+        </canvas>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  /*
+   * Application des largeurs de barres de progression via data-width.
+   * Aucun style= dynamique avec Jinja : zéro warning VS Code.
+   */
+  document.querySelectorAll('.progress-bar[data-width]').forEach(function (bar) {
+    bar.style.width = bar.getAttribute('data-width') + '%';
+  });
+
+  (function () {
+    /*
+     * Technique data-* : les données JSON sont lues depuis les attributs HTML,
+     * pas injectées directement dans le JS. Résultat : zéro warning VS Code.
+     *
+     * dashboard.py envoie :
+     *   mois_labels   = json.dumps(["Jan 2025", ...])   -> chaîne JSON valide
+     *   mois_recettes = json.dumps([12000, 45000, ...]) -> chaîne JSON valide
+     *
+     * Jinja les place dans data-labels="..." et data-values="..."
+     * JSON.parse() les restitue en tableaux JS natifs.
+     */
+    var canvas = document.getElementById('recettesChart');
+    var labels = JSON.parse(canvas.getAttribute('data-labels'));
+    var values = JSON.parse(canvas.getAttribute('data-values'));
+
+    new Chart(canvas.getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Recettes (Ar)',
+          data: values,
+          backgroundColor: 'rgba(26, 107, 60, 0.75)',
+          borderColor: '#1a6b3c',
+          borderWidth: 2,
+          borderRadius: 7,
+          borderSkipped: false
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function (context) {
+                return ' ' + context.parsed.y.toLocaleString('fr-FR') + ' Ar';
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: 'rgba(0,0,0,0.06)' },
+            ticks: {
+              callback: function (value) {
+                return value.toLocaleString('fr-FR') + ' Ar';
+              }
+            }
+          },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+  })();
+</script>
+{% endblock %}

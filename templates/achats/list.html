@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Achats — Pharmacie{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between mb-3 gap-2">
+  <h2 class="page-title mb-0">
+    <i class="bi bi-cart3"></i> Achats
+  </h2>
+  <a href="{{ url_for('achats.add') }}" class="btn btn-green px-3">
+    <i class="bi bi-plus-lg"></i> Nouvel achat
+  </a>
+</div>
+
+<div class="card">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>N° Achat</th>
+            <th>Médicament</th>
+            <th>Client</th>
+            <th class="text-center">Qté</th>
+            <th>Total</th>
+            <th>Date</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in achats %}
+          <tr>
+            <td><code class="text-success fw-bold">{{ a.numAchat }}</code></td>
+            <td>
+              {% if a.medicament %}{{ a.medicament.Design }}
+              {% else %}<span class="text-muted">{{ a.numMedoc }}</span>{% endif %}
+            </td>
+            <td>{{ a.nomClient }}</td>
+            <td class="text-center"><strong>{{ a.nbr }}</strong></td>
+            <td>
+              {% if a.medicament %}
+                <strong>{{ (a.nbr * a.medicament.prix_unitaire) | format_number }} Ar</strong>
+              {% else %}—{% endif %}
+            </td>
+            <td>{{ a.dateAchat }}</td>
+            <td class="text-center">
+              <div class="d-flex justify-content-center gap-1 flex-wrap">
+                <a href="{{ url_for('achats.facture_pdf', nomClient=a.nomClient, date_achat=a.dateAchat) }}"
+                   class="btn btn-sm btn-green" title="Télécharger la facture PDF" target="_blank">
+                  <i class="bi bi-file-earmark-pdf-fill"></i>
+                </a>
+                <a href="{{ url_for('achats.delete', numAchat=a.numAchat) }}"
+                   class="btn btn-sm btn-outline-danger" title="Supprimer"
+                   onclick="return confirm('Supprimer cet achat ? Le stock sera restauré.')">
+                  <i class="bi bi-trash-fill"></i>
+                </a>
+              </div>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="7" class="text-center text-muted py-5">
+              <i class="bi bi-cart-x fs-2 d-block mb-2"></i>
+              Aucun achat enregistré.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

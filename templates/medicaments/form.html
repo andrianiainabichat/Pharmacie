@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block title %}{{ action }} médicament — Pharmacie{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+
+    <div class="d-flex align-items-center gap-2 mb-3">
+      <a href="{{ url_for('medicaments.list') }}" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i>
+      </a>
+      <h2 class="page-title mb-0">
+        <i class="bi bi-capsule-pill"></i> {{ action }} un médicament
+      </h2>
+    </div>
+
+    <div class="card">
+      <div class="card-header-green">
+        <i class="bi bi-{% if action == 'Ajouter' %}plus-circle{% else %}pencil{% endif %}-fill"></i>
+        {{ action }} médicament
+      </div>
+      <div class="card-body pt-4">
+        <form method="POST" novalidate>
+
+          <div class="mb-3">
+            <label for="numMedoc" class="form-label">
+              Numéro médicament <span class="text-danger">*</span>
+            </label>
+            <input type="text" id="numMedoc" name="numMedoc" class="form-control"
+                   value="{{ med.numMedoc if med else '' }}"
+                   placeholder="ex: MED001"
+                   {% if med %}readonly{% endif %} required>
+            {% if med %}
+            <small class="text-muted">Le numéro ne peut pas être modifié.</small>
+            {% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label for="Design" class="form-label">
+              Désignation <span class="text-danger">*</span>
+            </label>
+            <input type="text" id="Design" name="Design" class="form-control"
+                   value="{{ med.Design if med else '' }}"
+                   placeholder="ex: Paracétamol 500mg" required>
+          </div>
+
+          <div class="mb-4">
+            <label for="prix_unitaire" class="form-label">
+              Prix unitaire (Ar) <span class="text-danger">*</span>
+            </label>
+            <div class="input-group">
+              <input type="number" id="prix_unitaire" name="prix_unitaire" class="form-control"
+                     value="{{ med.prix_unitaire if med else '' }}"
+                     min="0" step="50" placeholder="ex: 1000" required>
+              <span class="input-group-text">Ar</span>
+            </div>
+          </div>
+
+          {% if not med %}
+          <div class="alert alert-info py-2 mb-4 small">
+            <i class="bi bi-info-circle-fill"></i>
+            Le stock initial est automatiquement fixé à <strong>0</strong>.
+            Utilisez les <strong>Entrées</strong> pour alimenter le stock.
+          </div>
+          {% else %}
+          <div class="alert alert-secondary py-2 mb-4 small">
+            <i class="bi bi-box-seam"></i>
+            Stock actuel : <strong>{{ med.stock }}</strong> unité(s)
+          </div>
+          {% endif %}
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-green flex-fill py-2 fw-bold">
+              <i class="bi bi-check-lg"></i> {{ action }}
+            </button>
+            <a href="{{ url_for('medicaments.list') }}"
+               class="btn btn-outline-secondary flex-fill py-2">
+              Annuler
+            </a>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

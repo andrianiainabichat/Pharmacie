@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}Médicaments — Pharmacie{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between mb-3 gap-2">
+  <h2 class="page-title mb-0">
+    <i class="bi bi-capsule-pill"></i> Médicaments
+  </h2>
+  <a href="{{ url_for('medicaments.add') }}" class="btn btn-green px-3">
+    <i class="bi bi-plus-lg"></i> Ajouter
+  </a>
+</div>
+
+<!-- Barre de recherche -->
+<form method="GET" class="mb-3">
+  <div class="input-group search-bar">
+    <input type="text" name="search" class="form-control"
+           placeholder="Rechercher par désignation..." value="{{ search }}">
+    <button class="btn btn-green" type="submit">
+      <i class="bi bi-search"></i>
+    </button>
+    {% if search %}
+    <a href="{{ url_for('medicaments.list') }}" class="btn btn-outline-secondary" title="Effacer">
+      <i class="bi bi-x-lg"></i>
+    </a>
+    {% endif %}
+  </div>
+  {% if search %}
+  <small class="text-muted mt-1 d-inline-block">
+    {{ medicaments | length }} résultat(s) pour « {{ search }} »
+  </small>
+  {% endif %}
+</form>
+
+<div class="card">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Désignation</th>
+            <th>Prix unitaire</th>
+            <th class="text-center">Stock</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for med in medicaments %}
+          <tr>
+            <td><code class="text-success fw-bold">{{ med.numMedoc }}</code></td>
+            <td>{{ med.Design }}</td>
+            <td>{{ med.prix_unitaire | format_number }} Ar</td>
+            <td class="text-center">
+              <span class="badge rounded-pill
+                {% if med.stock == 0 %}badge-danger
+                {% elif med.stock < 5 %}badge-warning
+                {% else %}badge-ok{% endif %}">
+                {{ med.stock }}
+              </span>
+            </td>
+            <td class="text-center">
+              <div class="d-flex justify-content-center gap-1 flex-wrap">
+                <a href="{{ url_for('medicaments.edit', numMedoc=med.numMedoc) }}"
+                   class="btn btn-sm btn-outline-secondary" title="Modifier">
+                  <i class="bi bi-pencil-fill"></i>
+                </a>
+                <a href="{{ url_for('medicaments.delete', numMedoc=med.numMedoc) }}"
+                   class="btn btn-sm btn-outline-danger" title="Supprimer"
+                   onclick="return confirm('Supprimer le médicament &quot;{{ med.Design }}&quot; ?')">
+                  <i class="bi bi-trash-fill"></i>
+                </a>
+              </div>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="5" class="text-center text-muted py-5">
+              <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+              Aucun médicament trouvé.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

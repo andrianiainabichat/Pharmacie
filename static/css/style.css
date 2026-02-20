@@ -1,0 +1,350 @@
+/* ============================================================
+   PHARMACIE — THÈME VERT / NOIR / GRIS / BLANC
+   Responsive : Mobile, Tablette, Desktop
+   ============================================================ */
+
+   :root {
+    --green-dark:   #1a6b3c;
+    --green-mid:    #2a9d5c;
+    --green-light:  #e8f5ee;
+    --black:        #111111;
+    --gray-dark:    #222222;
+    --gray-mid:     #666666;
+    --gray-light:   #cccccc;
+    --gray-bg:      #f5f6fa;
+    --white:        #ffffff;
+    --danger:       #c0392b;
+    --warning:      #e67e22;
+  }
+  
+  /* ---- RESET / BASE ---- */
+  *, *::before, *::after { box-sizing: border-box; }
+  
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--gray-bg);
+    color: var(--black);
+    font-size: 15px;
+  }
+  
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  
+  .main-content {
+    flex: 1;
+    padding-bottom: 2rem;
+  }
+  
+  /* ---- NAVBAR ---- */
+  .navbar-pharmacie {
+    background: linear-gradient(90deg, var(--black) 0%, var(--green-dark) 100%);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    padding: 0.5rem 1rem;
+  }
+  
+  .navbar-pharmacie .navbar-brand {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--white) !important;
+    letter-spacing: 0.5px;
+  }
+  
+  .navbar-pharmacie .navbar-brand span {
+    color: var(--green-mid);
+  }
+  
+  .navbar-pharmacie .nav-link {
+    color: rgba(255,255,255,0.8) !important;
+    border-radius: 6px;
+    padding: 0.4rem 0.8rem !important;
+    transition: background 0.2s, color 0.2s;
+    font-size: 0.9rem;
+  }
+  
+  .navbar-pharmacie .nav-link:hover,
+  .navbar-pharmacie .nav-link.active {
+    background-color: rgba(255,255,255,0.15) !important;
+    color: var(--white) !important;
+  }
+  
+  .navbar-pharmacie .dropdown-menu {
+    background-color: var(--gray-dark);
+    border: 1px solid var(--green-dark);
+    min-width: 160px;
+  }
+  
+  .navbar-pharmacie .dropdown-item {
+    color: rgba(255,255,255,0.85);
+    font-size: 0.9rem;
+  }
+  
+  .navbar-pharmacie .dropdown-item:hover {
+    background-color: rgba(255,255,255,0.1);
+    color: var(--white);
+  }
+  
+  /* ---- FOOTER ---- */
+  .footer-main {
+    background-color: var(--gray-dark);
+    color: var(--gray-light);
+    padding: 0.75rem 1rem;
+    font-size: 0.8rem;
+    text-align: center;
+    margin-top: auto;
+  }
+  
+  /* ---- CARDS ---- */
+  .card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.07);
+    background: var(--white);
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+  
+  .card-header-green {
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    color: var(--white);
+    border-radius: 12px 12px 0 0 !important;
+    padding: 0.85rem 1.25rem;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+  }
+  
+  /* ---- STAT CARDS ---- */
+  .stat-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    border-left: 5px solid var(--green-dark);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: transform 0.18s;
+  }
+  
+  .stat-card:hover {
+    transform: translateY(-2px);
+  }
+  
+  .stat-card-danger  { border-left-color: var(--danger); }
+  .stat-card-warning { border-left-color: var(--warning); }
+  .stat-card-gray    { border-left-color: var(--gray-mid); }
+  
+  .stat-icon {
+    font-size: 2.2rem;
+    color: var(--green-mid);
+    flex-shrink: 0;
+  }
+  
+  .stat-icon-danger  { color: var(--danger); }
+  .stat-icon-warning { color: var(--warning); }
+  .stat-icon-gray    { color: var(--gray-mid); }
+  
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--gray-mid);
+    margin-bottom: 2px;
+  }
+  
+  .stat-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    line-height: 1;
+  }
+  
+  .stat-value-danger  { color: var(--danger); }
+  .stat-value-warning { color: var(--warning); }
+  
+  /* ---- BOUTONS ---- */
+  .btn-green {
+    background-color: var(--green-dark);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+  
+  .btn-green:hover, .btn-green:focus {
+    background-color: var(--green-mid);
+    color: var(--white);
+  }
+  
+  .btn-green:disabled {
+    background-color: var(--gray-light);
+  }
+  
+  /* ---- TABLEAUX ---- */
+  .table thead th {
+    background-color: var(--green-dark);
+    color: var(--white);
+    border: none;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 0.75rem 1rem;
+  }
+  
+  .table tbody tr:hover {
+    background-color: var(--green-light);
+  }
+  
+  .table tbody td {
+    vertical-align: middle;
+    padding: 0.65rem 1rem;
+  }
+  
+  /* ---- BADGES STOCK ---- */
+  .badge-ok      { background-color: var(--green-mid)  !important; color: white; }
+  .badge-warning { background-color: var(--warning)     !important; color: white; }
+  .badge-danger  { background-color: var(--danger)      !important; color: white; }
+  
+  /* ---- PROGRESS BARS ---- */
+  .progress { background-color: #e9ecef; border-radius: 99px; }
+  .progress-bar { background-color: var(--green-dark); border-radius: 99px; }
+  
+  /* ---- FORM CONTROLS ---- */
+  .form-control:focus, .form-select:focus {
+    border-color: var(--green-mid);
+    box-shadow: 0 0 0 0.2rem rgba(42,157,92,0.2);
+  }
+  
+  .form-label { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+  
+  /* ---- AUTH PAGES ---- */
+  .auth-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--black) 0%, var(--green-dark) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+  }
+  
+  .auth-card {
+    width: 100%;
+    max-width: 430px;
+    background: var(--white);
+    border-radius: 18px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+  }
+  
+  .auth-logo {
+    font-size: 3rem;
+    color: var(--green-dark);
+    text-align: center;
+    margin-bottom: 0.25rem;
+    display: block;
+  }
+  
+  .auth-title {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--gray-dark);
+    margin-bottom: 1.5rem;
+  }
+  
+  .auth-link {
+    color: var(--green-dark);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  
+  .auth-link:hover { color: var(--green-mid); text-decoration: underline; }
+  
+  /* ---- ALERTS ---- */
+  .alert { border-radius: 10px; font-size: 0.9rem; }
+  .alert-success { border-left: 4px solid var(--green-dark); }
+  .alert-danger  { border-left: 4px solid var(--danger); }
+  .alert-warning { border-left: 4px solid var(--warning); }
+  .alert-info    { border-left: 4px solid #2980b9; }
+  
+  /* ---- SEARCH BAR ---- */
+  .search-bar { max-width: 380px; }
+  .search-bar .form-control { border-radius: 8px 0 0 8px; }
+  .search-bar .btn { border-radius: 0 8px 8px 0; }
+  
+  /* ---- PAGE TITLE ---- */
+  .page-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gray-dark);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .page-title i { color: var(--green-dark); }
+  
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  
+  /* ---- MOBILE (< 576px) ---- */
+  @media (max-width: 575.98px) {
+    .auth-card {
+      padding: 1.75rem 1.25rem;
+    }
+  
+    .stat-value {
+      font-size: 1.3rem;
+    }
+  
+    .stat-icon {
+      font-size: 1.8rem;
+    }
+  
+    .page-title {
+      font-size: 1.1rem;
+    }
+  
+    .table thead th,
+    .table tbody td {
+      padding: 0.5rem 0.6rem;
+      font-size: 0.82rem;
+    }
+  
+    .btn-sm {
+      padding: 0.25rem 0.4rem;
+      font-size: 0.78rem;
+    }
+  
+    .card-header-green {
+      font-size: 0.9rem;
+      padding: 0.7rem 1rem;
+    }
+  
+    .navbar-pharmacie .navbar-brand {
+      font-size: 1.1rem;
+    }
+  }
+  
+  /* ---- TABLETTE (576px – 991px) ---- */
+  @media (min-width: 576px) and (max-width: 991.98px) {
+    .stat-value {
+      font-size: 1.4rem;
+    }
+  
+    .auth-card {
+      padding: 2rem 1.75rem;
+    }
+  }
+  
+  /* ---- DESKTOP (>= 992px) ---- */
+  @media (min-width: 992px) {
+    .container-fluid {
+      max-width: 1380px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
